@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f3d34"/>
+      <stop offset="1" stop-color="#103f36"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="900" cy="120" r="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9c96b" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#e9c96b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <text x="80" y="120" fill="#e9c96b" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="600" letter-spacing="4">ML2 · NOVA IMS · 2026</text>
+
+  <text x="80" y="280" fill="#f6f1e7" font-family="'Instrument Serif', serif" font-size="140" font-weight="400" letter-spacing="-6">CareFlow</text>
+  <text x="80" y="420" fill="#e9c96b" font-family="'Instrument Serif', serif" font-style="italic" font-size="140" font-weight="400" letter-spacing="-6">Phenotypes.</text>
+
+  <text x="80" y="500" fill="#f6f1e7" font-family="'Space Grotesk', sans-serif" font-size="30" opacity="0.82">
+    <tspan x="80" dy="0">Operational care phenotypes in 99,340 diabetic encounters,</tspan>
+    <tspan x="80" dy="40">discovered without using readmission as supervision.</tspan>
+  </text>
+
+  <text x="80" y="600" fill="#f6f1e7" font-family="'JetBrains Mono', monospace" font-size="20" opacity="0.55" letter-spacing="2">K-PROTOTYPES · K-MEANS · WARD · HDBSCAN</text>
+</svg>
