@@ -77,8 +77,6 @@ The pipeline and deck are functional. If you want to add commits that visibly co
 - **Add a feature to the heatmap or chart.** E.g. tooltips on the heatmap cells, an alternative colour scale.
 - **Extend tests.** `tests/test_features.py` covers the basics — add cases for `engineer_features` end-to-end, edge ICD-9 codes, etc.
 - **Sensitivity analyses in the notebook.** `notebooks/01_diabetes_care_phenotypes.ipynb` has the EDA — add a section that re-runs the clustering with a different sample size or random seed and compares results.
-- **Documentation.** Translate the deck content to Portuguese; expand `presentation/outline.md` with speaker notes for each member's section.
-
 Pick a slice, branch, commit, PR. Even three small clean commits per person look healthier than one giant one.
 
 ## Presentation logistics
