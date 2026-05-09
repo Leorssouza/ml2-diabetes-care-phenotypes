@@ -17,12 +17,13 @@ We are asking a different question: *if we ignore the readmission label, can we 
 - Public, research-licensed. **Not a clinical decision tool.**
 - We exclude encounters that ended in death or hospice (`discharge_disposition_id` ∈ {11, 13, 14, 19, 20, 21}) because they cannot be readmitted, following Strack et al. (2014). After cleanup: ~99,300 encounters.
 
-## 3. Why unsupervised, and why two methods (1 min)
+## 3. Why unsupervised, and why multiple methods (1 min)
 
 - The syllabus asks for two unsupervised methods — but the better reason is *triangulation*.
 - We use **K-Prototypes** as the primary model: native handling of mixed numeric + categorical features. Avoids the trap where K-Means on one-hot dummies lets categorical features with many levels (age, diagnosis group) dominate Euclidean distance.
 - We use **K-Means on standardised features** as a contrast: gives interpretable silhouette / Davies-Bouldin curves and a 2D projection.
 - We also run **Agglomerative (Ward)** on a 5,000-row sub-sample for an external sanity-check via ARI.
+- We use **HDBSCAN** as a density check: it tests whether there are dense pockets in the data instead of forcing every encounter into a cluster.
 - **Readmission is excluded from the fit.** Including it would build a supervised classifier disguised as clustering.
 
 ## 4. Feature engineering — the slide that matters most (2 min)
@@ -32,7 +33,7 @@ This is where most quick projects fail. The seven decisions:
 | Variable | Treatment | Why |
 |---|---|---|
 | `age` | Ordinal → numeric mid-point of decade bucket | The buckets are ordered. Treating them as 10 dummies would let age dominate distance. |
-| `A1Cresult`, `max_glu_serum` | Ordinal: not measured / Norm / >7 / >8 | Clinically ordered. We also keep `a1c_measured` because *whether* it was measured is itself a phenotype. |
+| `A1Cresult`, `max_glu_serum` | Ordinal: not measured / Norm / >7 / >8 | Clinically ordered. "Not measured" is encoded directly in the ordinal level; `a1c_measured` is used for interpretation. |
 | `diag_1` | Mapped to 9 ICD-9 groups (Strack 2014) | Raw ICD-9 has hundreds of values. The Strack grouping is the standard for this dataset. |
 | `insulin` | three states: none / steady / changed (Up or Down) | The clinically meaningful question is *whether the regimen was modified*, not the direction. |
 | `metformin`, `glipizide`, etc. | Excluded from clustering | Highly redundant with `insulin` + `change`; would inflate categorical dimensionality. Available in interpretation overlay. |
@@ -69,7 +70,7 @@ Two complementary diagnostics:
 - **Stability** (within K-Means, mean pairwise ARI across 5 seeds): high — the algorithm finds the same partition seed after seed.
 - **Cross-method agreement** (K-Prototypes vs K-Means; K-Prototypes vs Hierarchical): near zero.
 
-> This is informative, not embarrassing. It tells us each method finds a real-but-different decomposition of the same continuum. There is no single "true" K. We chose K-Prototypes as primary because it does not penalise the categorical features unfairly.
+> This is informative, not embarrassing. It tells us the clusters are sensitive to distance assumptions because the dataset is weakly separated. There is no single obvious "true" partition. We chose K-Prototypes as primary because it is the best match for mixed numeric and categorical data.
 
 ## 8. Readmission overlay — the payoff (1 min)
 
@@ -99,5 +100,5 @@ Live walk-through of the React dashboard:
 - Aggregate to patient-level for a parallel patient-centric phenotype map.
 - Apply UMAP for non-linear projection and re-cluster on the embedding.
 - Use the diagnosis sequence (`diag_1`, `diag_2`, `diag_3`) jointly via multiple-correspondence analysis.
-- Stability bootstrap with confidence intervals on cluster size and readmission rates.
+- Stronger uncertainty analysis: bootstrap confidence intervals for cross-method agreement and sensitivity to different feature sets.
 - Compare against a more recent dataset (e.g. MIMIC-IV) to see which phenotypes survive a 20-year gap.

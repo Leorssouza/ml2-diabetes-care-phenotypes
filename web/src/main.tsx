@@ -32,6 +32,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+// @ts-ignore: side-effect import for CSS with no type declarations
 import "./styles.css";
 
 // ---------------------------------------------------------------------------
@@ -429,7 +430,7 @@ function IntroSlide({ data }: { data: DashboardData }) {
       <div className="intro-frame">
         <div className="intro-eyebrow">
           <Sparkles size={16} />
-          <span>ML2 Course Project — NOVA IMS · 2026</span>
+          <span>ML2 Course Project · NOVA IMS · 2026</span>
         </div>
         <h1 className="intro-title">
           Care<em>Flow</em>
@@ -438,7 +439,7 @@ function IntroSlide({ data }: { data: DashboardData }) {
         </h1>
         <p className="intro-lead">
           An interactive analysis that uses unsupervised learning to discover{" "}
-          <em>operational care phenotypes</em> in 99,340 diabetic hospital encounters — without using
+          <em>operational care phenotypes</em> in 99,340 diabetic hospital encounters, without using
           readmission as supervision.
         </p>
         <div className="intro-meta">
@@ -456,7 +457,7 @@ function IntroSlide({ data }: { data: DashboardData }) {
           </a>
         </div>
         <p className="intro-fineprint">
-          Exploratory analytics. <strong>Not</strong> a clinical decision tool — does not diagnose,
+          Exploratory analytics. Not a clinical decision tool: does not diagnose,
           predict treatment, or make clinical recommendations.
         </p>
       </div>
@@ -471,15 +472,15 @@ function QuestionSlide() {
       num="01"
       eyebrow="The question"
       icon={<Compass size={16} />}
-      title={<>What if we ignore the outcome and look at <em>how</em> care happened?</>}
-      lead="Most published work on this dataset predicts readmission. We are asking a different question — and the answer is reusable beyond a single outcome."
+      title={<>What if we ignore the outcome and look at how care happened?</>}
+      lead="Most published work on this dataset predicts readmission. We are asking a different question, and the answer is reusable beyond a single outcome."
     >
       <div className="two-col">
         <div className="card">
           <h4>Default lens</h4>
           <p>
             The UCI Diabetes 130-US Hospitals dataset is famous for <strong>readmission prediction</strong>.
-            It is the canonical benchmark — Strack et al. 2014 and dozens of follow-ups.
+            It is the canonical benchmark. Strack et al. 2014 and dozens of follow-ups.
           </p>
           <p>That answers exactly one question.</p>
         </div>
@@ -487,16 +488,16 @@ function QuestionSlide() {
           <h4>Our lens</h4>
           <p>
             We hold the outcome out and cluster encounters by <strong>care intensity, prior utilization
-            and clinical-monitoring signals</strong>. The clusters that emerge are <em>operational</em>: they
+            and clinical-monitoring signals</strong>. The clusters that emerge are <em>operational</em>, they
             describe how the care system handled each visit.
           </p>
-          <p>That output is reusable — for staffing, protocol design, and equity audits — even before any outcome is on the table.</p>
+          <p>That output is reusable for staffing, protocol design, and equity audits, even before any outcome is on the table.</p>
         </div>
       </div>
       <Disclosure summary="Why phenotypes, not predictions?" variant="accent">
         <p>
           A predictor answers one question, locked to its label. A phenotype map is a vocabulary of
-          recurring patterns — once it exists, you can overlay <em>any</em> outcome on top: readmission,
+          recurring patterns: once it exists, you can overlay <em>any</em> outcome on top: readmission,
           length-of-stay variance, cost-per-encounter, monitoring gaps. We deliberately built the
           general-purpose object first.
         </p>
@@ -512,11 +513,10 @@ function DatasetSlide({ data }: { data: DashboardData }) {
       num="02"
       eyebrow="Dataset"
       icon={<Database size={16} />}
-      title={<>130 US hospitals, ten years of diabetic care, cleaned with intent.</>}
+      title={<>130 US hospitals, 10 years of diabetic care.</>}
       lead={
         <>
-          De-identified hospital encounters, 1999–2008. Each row is a <em>visit</em>, not a patient — the
-          same patient may appear multiple times.
+          De-identified hospital encounters, 1999-2008. Each row is a <em>visit</em>, so a patient may appear multiple times.
         </>
       }
     >
@@ -533,11 +533,11 @@ function DatasetSlide({ data }: { data: DashboardData }) {
         <ul className="bulleted">
           <li>
             <strong>Death &amp; hospice discharges</strong> (<code>discharge_disposition_id ∈ {`{`}11, 13, 14, 19, 20, 21{`}`}</code>).
-            These patients cannot be readmitted — leaving them in pollutes the readmission overlay and
+            These patients cannot be readmitted, as leaving them in, pollutes the readmission overlay and
             inflates any "complex / dying" cluster artificially. Same exclusion as Strack et al. (2014).
           </li>
           <li>
-            <strong>Gender = Unknown/Invalid.</strong> Three rows.
+            <strong>Gender = Unknown/Invalid</strong> (three rows) .
           </li>
         </ul>
         <p className="muted">{data.overview.exclusions}</p>
@@ -567,8 +567,8 @@ function MethodsSlide({ data }: { data: DashboardData }) {
       num="03"
       eyebrow="Why four methods"
       icon={<Layers size={16} />}
-      title={<>Four unsupervised algorithms, on the same sample, for triangulation.</>}
-      lead="The syllabus asks for two. We use four because one algorithm's structure is a hypothesis until a different distance assumption confirms — or contradicts — it. Three are partition-based; one is density-based."
+      title={<>Why Four Clustering Methods?</>}
+      lead="The syllabus asks for two. We use four because one algorithm's structure is a hypothesis until a different distance assumption confirms or contradicts it. Three are partition-based; one is density-based."
     >
       <div className="method-grid four">
         <article className="method-card primary">
@@ -582,13 +582,13 @@ function MethodsSlide({ data }: { data: DashboardData }) {
           <Disclosure summary="The K-Means + dummies anti-pattern">
             <p>
               If you take age (10 buckets) and ICD-9 group (9 levels) and one-hot them, you have 19
-              binary columns. After standardisation each binary column has roughly equal variance —
+              binary columns. After standardisation each binary column has roughly equal variance,
               so age now has 10× the influence on Euclidean distance as a single numeric feature like
               <code> time_in_hospital</code>. K-Prototypes uses a different cost: Euclidean for numerics,
               simple dissimilarity for categoricals, weighted by γ.
             </p>
           </Disclosure>
-          <Disclosure summary="γ sweep — robustness to the numeric/categorical balance">
+          <Disclosure summary="γ sweep: robustness to the numeric/categorical balance">
             <table className="mini-table">
               <thead>
                 <tr>
@@ -608,8 +608,8 @@ function MethodsSlide({ data }: { data: DashboardData }) {
               </tbody>
             </table>
             <p>
-              ARI vs. primary stays in the 0.61–0.63 range across γ from 0.5 to 4.0 — the partition is
-              not fragile to this knob. Cost is convex with a soft minimum near γ = 0.5–1.0.
+              ARI vs. primary stays in the 0.61-0.63 range across γ from 0.5 to 4.0. The partition is
+              not fragile to this knob. Cost is convex with a soft minimum near γ = 0.5-1.0.
             </p>
           </Disclosure>
         </article>
@@ -625,7 +625,7 @@ function MethodsSlide({ data }: { data: DashboardData }) {
 
         <article className="method-card">
           <div className="method-num">03</div>
-          <h3>Agglomerative — Ward <Tag>third view</Tag></h3>
+          <h3>Agglomerative - Ward <Tag>third view</Tag></h3>
           <p>
             Fitted on a {formatNumber(data.overview.hierarchicalSampleRows)}-row sub-sample (memory cost is
             O(n²)). Provides an external sanity-check via ARI agreement with the primary partition.
@@ -636,7 +636,7 @@ function MethodsSlide({ data }: { data: DashboardData }) {
           <div className="method-num">04</div>
           <h3>HDBSCAN <Tag tone="warning">density check</Tag></h3>
           <p>
-            Density-based — does not force every point into a cluster. Sparse regions become
+            Density-based, does not force every point into a cluster. Sparse regions become
             <em> noise</em>. A direct test of whether the data has natural dense pockets or really is a
             continuum.
           </p>
@@ -691,7 +691,7 @@ function FeaturesSlide() {
       detail: (
         <p>
           The values are clinically ordered by severity. We also keep <code>a1c_measured</code>
-          (binary) for interpretation — <em>whether</em> the test was ordered is itself a phenotype signal:
+          (binary) for interpretation, <em>whether</em> the test was ordered is itself a phenotype signal:
           83% of encounters in this dataset never had A1C measured.
         </p>
       ),
@@ -709,9 +709,9 @@ function FeaturesSlide() {
       detail: (
         <p>
           Raw ICD-9 has hundreds of unique values. The Strack grouping is the canonical reduction for this
-          dataset: Circulatory (390–459, 785), Respiratory (460–519, 786), Digestive (520–579, 787),
-          Diabetes (250.xx), Injury (800–999), Musculoskeletal (710–739), Genitourinary (580–629, 788),
-          Neoplasms (140–239), Other (E/V codes + remainder).
+          dataset: Circulatory (390-459, 785), Respiratory (460-519, 786), Digestive (520-579, 787),
+          Diabetes (250.xx), Injury (800-999), Musculoskeletal (710-739), Genitourinary (580-629, 788),
+          Neoplasms (140-239), Other (E/V codes + remainder).
         </p>
       ),
     },
@@ -729,13 +729,13 @@ function FeaturesSlide() {
     {
       name: "diabetesMed",
       role: "Categorical",
-      note: "Yes / No — kept as-is",
+      note: "Yes / No - kept as-is",
       detail: <p>Filters "diabetes pharmacology" vs. "diabetes only on the chart".</p>,
     },
     {
       name: "change",
       role: "Categorical",
-      note: "No / Ch — any medication change in the encounter",
+      note: "No / Ch - any medication change in the encounter",
       detail: <p>Binary summary of pharmacological turbulence during the visit.</p>,
     },
     {
@@ -744,7 +744,7 @@ function FeaturesSlide() {
       note: "time_in_hospital, num_lab_procedures, num_procedures, num_medications, number_outpatient, number_emergency, number_inpatient, number_diagnoses",
       detail: (
         <p>
-          The core <em>care-intensity</em> signals — how much the system was consumed by this encounter
+          The core <em>care-intensity</em> signals how much the system was consumed by this encounter
           and what the patient's prior utilization history looked like.
         </p>
       ),
@@ -752,7 +752,7 @@ function FeaturesSlide() {
     {
       name: "readmitted",
       role: "Held out",
-      note: "Outcome label — never enters the fit",
+      note: "Outcome label - never enters the fit",
       detail: <p>Appears only as a descriptive overlay after clustering.</p>,
     },
     {
@@ -792,8 +792,9 @@ function FeaturesSlide() {
       num="04"
       eyebrow="Feature engineering"
       icon={<FlaskConical size={16} />}
-      title={<>The slide most quick projects skip — and where they fail.</>}
-      lead="11 numeric + 4 categorical features in the fit. Each decision below has a why; click any row to read it."
+      title={<>Encoding Care Intensity: Building the Feature Set.</>}
+      lead="11 numeric + 4 categorical features in the fit. 
+      Each decision has an explanation, click any row to be able to read it."
     >
       <div className="feature-table">
         <div className="feature-table-head">
@@ -851,10 +852,10 @@ function KSelectionSlide({ data }: { data: DashboardData }) {
       num="05"
       eyebrow="Choosing K"
       icon={<Target size={16} />}
-      title={<>The honest slide: silhouette is low and flat. K is partly an interpretability decision.</>}
+      title={<>Choosing K When Clusters Overlap.</>}
       lead={
         <>
-          Three signals — K-Means silhouette, Davies-Bouldin, K-Prototypes cost — reconciled. We picked{" "}
+          Three signals: K-Means silhouette, Davies-Bouldin, K-Prototypes cost - reconciled. We picked{" "}
           <strong>K = {data.overview.clusters}</strong> as the silhouette maximum within the interpretable
           range K∈[3,6].
         </>
@@ -904,10 +905,10 @@ function KSelectionSlide({ data }: { data: DashboardData }) {
         <div>
           <strong>The honest finding</strong>
           <p>
-            Silhouette stays in <strong>0.10–0.13</strong> across K = 2..8. That means diabetic encounters
+            Silhouette stays in <strong>0.10-0.13</strong> across K = 2.8. That means diabetic encounters
             do not separate into well-isolated clusters. The data lives on a <em>continuum</em> of care
-            intensity. Picking K becomes partly an interpretability choice — fewer than 3 is uninformative,
-            more than 6 produces redundant micro-segments. Trying to force a higher silhouette would
+            intensity. Picking K becomes partly an interpretability choice, as fewer than 3 is uninformative
+            and more than 6 produces redundant micro-segments. Trying to force a higher silhouette would
             mean cherry-picking features that separate well, sacrificing honesty.
           </p>
         </div>
@@ -935,8 +936,8 @@ function PhenotypesSlide({ data }: { data: DashboardData }) {
       num="06"
       eyebrow="The 6 phenotypes"
       icon={<BrainCircuit size={16} />}
-      title={<>Names are derived from the centroid, not picked beforehand.</>}
-      lead="Each cluster's name is built from the dimensions where it deviates most from the global baseline. Click any card to expand the deep-dive."
+      title={<>The 6 Phenotypes: Automated Discovery.</>}
+      lead="Each cluster's name is built from the dimensions where it deviates most from the global baseline."
     >
       <div className="phenotype-grid">
         {data.clusters.map((cluster, idx) => {
@@ -956,7 +957,7 @@ function PhenotypesSlide({ data }: { data: DashboardData }) {
                   {formatNumber(cluster.encounters)} encounters
                   {ci && (
                     <span className="ci-tag">
-                      {ci.size_pct_low.toFixed(1)}–{ci.size_pct_high.toFixed(1)}%
+                      {ci.size_pct_low.toFixed(1)}-{ci.size_pct_high.toFixed(1)}%
                     </span>
                   )}
                 </div>
@@ -982,7 +983,7 @@ function PhenotypesSlide({ data }: { data: DashboardData }) {
                   <strong>{percent(cluster.a1c_measured_rate)}</strong>
                   {ci && (
                     <span className="ci">
-                      95% CI {percent(ci.a1c_low)}–{percent(ci.a1c_high)}
+                      95% CI {percent(ci.a1c_low)}-{percent(ci.a1c_high)}
                     </span>
                   )}
                 </div>
@@ -995,7 +996,7 @@ function PhenotypesSlide({ data }: { data: DashboardData }) {
                   <strong>{percent(cluster.readmission_rate)}</strong>
                   {ci && (
                     <span className="ci">
-                      95% CI {percent(ci.readmission_low)}–{percent(ci.readmission_high)}
+                      95% CI {percent(ci.readmission_low)}-{percent(ci.readmission_high)}
                     </span>
                   )}
                 </div>
@@ -1034,7 +1035,7 @@ function PhenotypesSlide({ data }: { data: DashboardData }) {
           The 95% intervals shown on each card come from <strong>{data.bootstrap.samples} bootstrap
           resamples</strong> (with replacement) of the clustered sample. Tight intervals (within ~1pp on
           size, ~3pp on readmission rate) tell us the per-cluster statistics are stable enough to
-          interpret — the variation between phenotypes is bigger than the sampling noise.
+          interpret, the variation between phenotypes is bigger than the sampling noise.
         </p>
       </Disclosure>
 
@@ -1073,7 +1074,7 @@ function HeatmapSlide({ data }: { data: DashboardData }) {
       num="07"
       eyebrow="Profile heatmap"
       icon={<Activity size={16} />}
-      title={<>Each cluster vs. the global baseline. <em>1.00 ×</em> means "right on the average".</>}
+      title={<>Comparative Heatmap: Visualizing Deviations from the Mean.</>}
       lead="Red cells: above average. Blue cells: below average. White: indistinguishable from the dataset baseline."
     >
       <div className="card scrollable">
@@ -1102,9 +1103,9 @@ function HeatmapSlide({ data }: { data: DashboardData }) {
 
       <div className="legend-row">
         <span className="legend-swatch" style={{ background: heatColor(1.4) }} /> Above 1.30×
-        <span className="legend-swatch" style={{ background: heatColor(1.18) }} /> 1.10–1.30×
+        <span className="legend-swatch" style={{ background: heatColor(1.18) }} /> 1.10-1.30×
         <span className="legend-swatch" style={{ background: heatColor(1) }} /> ~1.00×
-        <span className="legend-swatch" style={{ background: heatColor(0.85) }} /> 0.75–0.90×
+        <span className="legend-swatch" style={{ background: heatColor(0.85) }} /> 0.75-0.90×
         <span className="legend-swatch" style={{ background: heatColor(0.5) }} /> Below 0.75×
       </div>
 
@@ -1112,7 +1113,7 @@ function HeatmapSlide({ data }: { data: DashboardData }) {
         <ol className="bulleted small">
           <li>Pick a row. That's one phenotype.</li>
           <li>Slide your eye along the row. Red = the system did <em>more</em> of that thing for this group; blue = <em>less</em>.</li>
-          <li>The "A1C measured" column is the most diagnostic — it splits monitored vs. unmonitored profiles cleanly.</li>
+          <li>The "A1C measured" column is the most diagnostic. It splits monitored vs. unmonitored profiles cleanly.</li>
           <li>Combine with the cluster name on the left: it tells you what the algorithm itself flagged as distinctive.</li>
         </ol>
       </Disclosure>
@@ -1129,12 +1130,12 @@ function PCASlide({ data }: { data: DashboardData }) {
       num="08"
       eyebrow="PCA appendix"
       icon={<Sparkles size={16} />}
-      title={<>PCA was tried. It belongs in the appendix, not the main story.</>}
+      title={<>PCA Projection with Low Explained Variance.</>}
       lead={
         <>
           The first two principal components together explain only{" "}
           <strong>{percent(totalVariance)}</strong> of the variance in the standardised feature space.
-          The 2D scatter is shown here for completeness — it visually confirms the silhouette finding,
+          The 2D scatter is shown here for completeness, as it visually confirms the silhouette finding,
           rather than illuminating it.
         </>
       }
@@ -1163,7 +1164,7 @@ function PCASlide({ data }: { data: DashboardData }) {
           </li>
           <li>
             <strong>Visual overlap matches the silhouette finding.</strong> The clusters bleed into each
-            other in the PCA plane because they bleed into each other in the original feature space —
+            other in the PCA plane because they bleed into each other in the original feature space,
             the data is on a continuum. The plot is consistent with the rest of the analysis; it just
             does not <em>add</em> evidence.
           </li>
@@ -1239,7 +1240,7 @@ function PatientLevelSlide({ data }: { data: DashboardData }) {
         <>
           The encounter-level analysis treats each visit independently. That over-weights frequent-flyer
           patients with many visits. This slide rebuilds the same K-Prototypes clustering at the
-          patient level — using the most recent encounter per patient — as a complementary view.
+          patient level, using the most recent encounter per patient, as a complementary view.
         </>
       }
     >
@@ -1263,7 +1264,7 @@ function PatientLevelSlide({ data }: { data: DashboardData }) {
             The top 10% of patients (by visit count) generate{" "}
             <strong>{percent(p.topDecileEncounterShare)}</strong> of all encounters. Encounter-level
             clustering therefore puts roughly half of its emphasis on a small subset of patients with
-            unusual care trajectories — that is a real bias, and it is why a patient-level view is
+            unusual care trajectories. That is a real bias, and it is why a patient-level view is
             worth running.
           </p>
         </div>
@@ -1313,7 +1314,7 @@ function AgreementSlide({ data }: { data: DashboardData }) {
       num="09"
       eyebrow="Stability & validation"
       icon={<Microscope size={16} />}
-      title={<>Internally stable. Across-method disagreement is real. External validation gives a third opinion.</>}
+      title={<>How Stable Are These Phenotypes?</>}
       lead="Three diagnostics: stability under reseeding, cross-method partition agreement, and shared information with held-out variables."
     >
       <div className="metric-row">
@@ -1344,7 +1345,7 @@ function AgreementSlide({ data }: { data: DashboardData }) {
       </div>
 
       <div className="card narrative">
-        <h4>External validation — NMI / AMI vs. held-out variables</h4>
+        <h4>External validation - NMI / AMI vs. held-out variables</h4>
         <p>
           NMI and AMI measure information shared between cluster labels and a held-out variable.
           AMI corrects for chance agreement (cluster size).
@@ -1375,7 +1376,7 @@ function AgreementSlide({ data }: { data: DashboardData }) {
         </div>
         <p className="muted">
           <strong>Reading the numbers:</strong> NMI ≈ 0.05 against medical_specialty is small but
-          non-zero — meaningful when the variable was never given to the algorithm. AMI is what we
+          non-zero, meaningful when the variable was never given to the algorithm. AMI is what we
           trust most because it adjusts for chance. The diag_1 column is shown for comparison; it was
           part of the fit, so any agreement there is internal, not external.
         </p>
@@ -1423,20 +1424,20 @@ function AgreementSlide({ data }: { data: DashboardData }) {
             Hierarchical, is essentially random-level agreement.
           </p>
           <p>
-            That is <strong>not a failure of the project</strong>. It is direct evidence of the central
+            That is an important limitation, not a broken result. It supports the central
             finding: the data is on a continuum, and different distance assumptions surface
-            different decompositions of it. There is no single "true" partition.
+            different decompositions of it. There is no single obvious partition.
           </p>
           <p>
             We chose K-Prototypes as primary because it does not penalise the categorical features
-            unfairly — but the K-Means and Hierarchical partitions are equally legitimate views of the
+            unfairly, but the K-Means and Hierarchical partitions are equally legitimate views of the
             same continuum.
           </p>
 
           <Disclosure summary="What stability ARI = 0.749 means">
             <p>
               We re-ran K-Means with five different random seeds and computed pairwise ARI between
-              every pair (10 pairs). The mean is 0.749 — high. So the algorithm is consistent with
+              every pair (10 pairs). The mean is 0.749 - high. So the algorithm is consistent with
               itself; it just doesn't agree with K-Prototypes or Ward.
             </p>
           </Disclosure>
@@ -1474,8 +1475,8 @@ function ReadmissionSlide({ data }: { data: DashboardData }) {
       num="10"
       eyebrow="Readmission overlay"
       icon={<BarChart3 size={16} />}
-      title={<>The label was held out. Yet readmission rates differ between phenotypes.</>}
-      lead="That's evidence the phenotypes are coherent — not a causal claim."
+      title={<>Methodological Triangulation: Stability & Partition Agreement</>}
+      lead="That's evidence the phenotypes are coherent and not a causal claim."
     >
       <div className="card">
         <ResponsiveContainer width="100%" height={420}>
@@ -1509,7 +1510,7 @@ function ReadmissionSlide({ data }: { data: DashboardData }) {
         <p>
           What this overlay does say is: the phenotype labels we generated <em>without seeing the
           outcome</em> nonetheless segment the dataset by outcome. That is evidence the phenotypes are
-          coherent — they capture something real about how care happened — not arbitrary.
+          coherent. They capture something real about how care happened, not arbitrary.
         </p>
         <p>
           A real predictive use case would need: time-to-readmission survival modelling, hospital-level
@@ -1527,7 +1528,7 @@ function LimitationsSlide() {
       num="12"
       eyebrow="Limitations & responsible AI"
       icon={<ShieldCheck size={16} />}
-      title={<>Where this analysis stops being useful.</>}
+      title={<>Where This Analysis Breaks Down.</>}
       lead="Listing limitations here, not in a footnote, because the project is portfolio-public."
     >
       <ul className="limitation-list">
@@ -1541,7 +1542,7 @@ function LimitationsSlide() {
         <li>
           <AlertTriangle size={18} />
           <div>
-            <strong>Data is from 1999–2008.</strong> Clinical practice has changed: routine A1C
+            <strong>Data is from 1999-2008.</strong> Clinical practice has changed: routine A1C
             measurement, newer drug classes, electronic-record interoperability. None of the conclusions
             generalise to current care.
           </div>
@@ -1557,7 +1558,7 @@ function LimitationsSlide() {
           <AlertTriangle size={18} />
           <div>
             <strong>Cluster membership must not inform clinical decisions.</strong> The phenotypes can
-            inform <em>operations</em> — staffing, protocol design, monitoring audits. They cannot
+            inform <em>operations</em>, like staffing, protocol design, monitoring audits. They cannot
             inform treatment.
           </div>
         </li>
@@ -1606,11 +1607,11 @@ function NextStepsSlide() {
           the diagnostic <em>sequence</em> as a single object instead of throwing diag_2 and diag_3 away.
         </li>
         <li>
-          <strong>Bootstrap confidence intervals.</strong> On cluster size, on per-cluster readmission
-          rate, on ARI cross-method agreement. Right now we have point estimates only.
+          <strong>Broader uncertainty analysis.</strong> Extend the existing bootstrap intervals beyond
+          cluster size and readmission rate to cross-method agreement and feature-set sensitivity.
         </li>
         <li>
-          <strong>Replicate on MIMIC-IV.</strong> A modern dataset (MIT, 2008–2019) — see which
+          <strong>Replicate on MIMIC-IV.</strong> A modern dataset (MIT, 2008-2019) see which
           phenotypes survive a 20-year gap and which were artefacts of older clinical practice.
         </li>
       </ol>
@@ -1619,7 +1620,7 @@ function NextStepsSlide() {
         <p>
           <em>Are operational care phenotypes stable across time, hospital, and clinical practice
           regime?</em> The Strack 2014 dataset is one snapshot. MIMIC-IV is another. A research
-          contribution would be a method for <strong>cross-cohort phenotype matching</strong> — given
+          contribution would be a method for <strong>cross-cohort phenotype matching</strong>, given
           two phenotype maps from different periods, can we identify which clusters describe the same
           underlying care pattern? That is a real open problem in healthcare unsupervised learning.
         </p>
@@ -1689,7 +1690,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-fineprint">
-        Exploratory analytics — <strong>not</strong> a clinical decision tool. Does not diagnose, predict
+        Exploratory analytics, not a clinical decision tool. Does not diagnose, predict
         treatment, or make recommendations.
       </div>
     </footer>
