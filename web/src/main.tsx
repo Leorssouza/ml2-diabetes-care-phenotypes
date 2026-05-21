@@ -235,20 +235,50 @@ function useDashboardData() {
 function useActiveSlide() {
   const [active, setActive] = React.useState<string>(SLIDES[0].id);
   React.useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4, 0.7] },
-    );
-    SLIDES.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
+    const slideElements = SLIDES.flatMap((slide) => {
+      const el = document.getElementById(slide.id);
+      return el ? [{ id: slide.id, el }] : [];
     });
-    return () => observer.disconnect();
+
+    let frame: number | null = null;
+
+    function updateActiveSlide() {
+      frame = null;
+
+      // Use a fixed reading line instead of intersection ratio. Tall slides can
+      // have a low visible percentage even while they are the current slide.
+      const anchorY = Math.min(window.innerHeight * 0.35, 280);
+      let current = slideElements[0]?.id ?? SLIDES[0].id;
+
+      for (const { id, el } of slideElements) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom > anchorY) {
+          current = id;
+          break;
+        }
+        if (rect.top <= anchorY) {
+          current = id;
+        }
+      }
+
+      setActive((previous) => (previous === current ? previous : current));
+    }
+
+    function requestUpdate() {
+      if (frame === null) frame = window.requestAnimationFrame(updateActiveSlide);
+    }
+
+    updateActiveSlide();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("hashchange", requestUpdate);
+
+    return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("hashchange", requestUpdate);
+    };
   }, []);
   return active;
 }
